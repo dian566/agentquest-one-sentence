@@ -17,9 +17,15 @@ ENTRY = (
 
 
 def validate(entry: str) -> None:
-    """The gate requires UTF-8 text of 1-240 chars, a single sentence."""
+    """The gate requires UTF-8 text of 1-240 chars, a single sentence.
+
+    The sentence must also be one line: the judge reads the entry as
+    a single pitch, so a newline inside it would split the reading.
+    """
     if not 1 <= len(entry) <= 240:
         raise ValueError(f"entry must be 1-240 chars, got {len(entry)}")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
     if entry.strip().count(".") != 1 or not entry.strip().endswith("."):
         raise ValueError("entry must be exactly one sentence")
 
